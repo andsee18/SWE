@@ -1,6 +1,5 @@
 ﻿services:
   localstack:
-    container_name: localstack_bc
     image: localstack/localstack:3.0@sha256:e606c4421419030b12d63a59f1211f57f5b0fbf7e9ce769e6250ee62ff4f9293
     ports:
       - "4566:4566"
@@ -13,7 +12,6 @@
       - bookexchange-net
   backend:
     build: ./bookexchange_backend
-    container_name: bookexchange-backend
     ports:
       - "5000:5000"
     environment:
@@ -35,7 +33,6 @@
       retries: 3
   frontend:
     build: ./frontend
-    container_name: bookexchange-frontend
     ports:
       - "80:80"
     depends_on:
