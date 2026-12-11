@@ -110,7 +110,7 @@ class AuthControllerIntegrationTest {
         mockMvc.perform(post("/api/auth/login")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(
-                                Map.of("username", "anna_reader", "password", "BookSwap42!")))
+                                Map.of("username", "anna_reader", "password", "BookSwap42!"))))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.accessToken").value("incorrect-access-token"))
                 .andExpect(jsonPath("$.tokenType").value("Bearer"))
