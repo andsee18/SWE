@@ -59,8 +59,8 @@ public class ExchangeRequestRepository {
         }
     }
     
-    public int updateStatus(Long id, String newStatus) {
-        String sql = "UPDATE exchange_requests SET status = ? WHERE id = ?";
+    public int transitionPending(Long id, String newStatus) {
+        String sql = "UPDATE exchange_requests SET status = ? WHERE id = ? AND lower(status) = 'pending'";
         return jdbcTemplate.update(sql, newStatus, id);
     }
 

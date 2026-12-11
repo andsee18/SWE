@@ -93,8 +93,8 @@ public class ExchangeRequestService {
             return false; 
         }
         
-        // обновление статуса заявки
-        requestRepository.updateStatus(requestId, "accepted");
+        // только одно решение может перевести запрос из pending
+        if (requestRepository.transitionPending(requestId, "accepted") == 0) return false;
         
         // смена владельцев и статус скрыт
         boolean requestedUpdated = bookService.updateOwnerAndStatus(request.getRequestedBookId(), request.getRequesterId(), "hidden");
@@ -107,7 +107,8 @@ public class ExchangeRequestService {
         return true;
     }
     
-    // отклонение заявки
+    // отклонение только ожидающей заявки
+    @Transactional
     public boolean rejectRequest(Long requestId) {
         Optional<ExchangeRequest> requestOpt = requestRepository.findById(requestId);
         if (requestOpt.isEmpty()) return false;
@@ -125,14 +126,14 @@ public class ExchangeRequestService {
         if (!request.getRecipientId().equals(currentUserId)) {
             return false; 
         }
-        
-        bookService.updateOwnerAndStatus(request.getRequestedBookId(), request.getRecipientId(), "available");
-        bookService.updateOwnerAndStatus(request.getOfferedBookId(), request.getRequesterId(), "available");
-        
-        return requestRepository.updateStatus(requestId, "rejected") > 0;
+
+        if (requestRepository.transitionPending(requestId, "rejected") == 0) return false;
+        restoreBooks(request);
+        return true;
     }
 
-    // отмена заявки
+    // отмена только ожидающей заявки
+    @Transactional
     public boolean cancelRequest(Long requestId) {
         Optional<ExchangeRequest> requestOpt = requestRepository.findById(requestId);
         if (requestOpt.isEmpty()) return false;
@@ -151,10 +152,19 @@ public class ExchangeRequestService {
             return false;
         }
 
-        bookService.updateOwnerAndStatus(request.getRequestedBookId(), request.getRecipientId(), "available");
-        bookService.updateOwnerAndStatus(request.getOfferedBookId(), request.getRequesterId(), "available");
+        if (requestRepository.transitionPending(requestId, "cancelled") == 0) return false;
+        restoreBooks(request);
+        return true;
+    }
 
-        return requestRepository.updateStatus(requestId, "cancelled") > 0;
+    private void restoreBooks(ExchangeRequest request) {
+        boolean requestedUpdated = bookService.updateOwnerAndStatus(
+                request.getRequestedBookId(), request.getRecipientId(), "available");
+        boolean offeredUpdated = bookService.updateOwnerAndStatus(
+                request.getOfferedBookId(), request.getRequesterId(), "available");
+        if (!requestedUpdated || !offeredUpdated) {
+            throw new IllegalStateException("Failed to restore book availability for exchange request.");
+        }
     }
     
     // входящие заявки

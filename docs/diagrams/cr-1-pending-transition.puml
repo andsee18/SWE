@@ -1,0 +1,39 @@
+@startuml
+actor "Получатель / инициатор" as User
+boundary "Страница обменов\nExchanges.js" as UI
+control "ExchangeRequestController" as API
+control "ExchangeRequestService\n@Transactional" as Service
+database "ExchangeRequestRepository\nUPDATE ... WHERE status = pending" as RequestRepo
+control "BookService" as BookService
+database "BookRepository" as BookRepo
+database "SQLite\nexchange_requests, books" as DB
+
+User -> UI : Отклонить / отменить
+UI -> API : POST /api/exchange/{id}/reject|cancel
+API -> Service : rejectRequest(id) / cancelRequest(id)
+Service -> RequestRepo : transitionPending(id, terminalStatus)
+RequestRepo -> DB : UPDATE ... WHERE id = ?\nAND lower(status) = 'pending'
+
+alt обновлена ровно одна строка
+  DB --> RequestRepo : 1
+  RequestRepo --> Service : успех
+  Service -> BookService : восстановить владельцев\nи available для обеих книг
+  BookService -> BookRepo : updateOwnerAndStatus(...)
+  BookRepo -> DB : UPDATE books
+  DB --> BookRepo : сохранено
+  BookRepo --> BookService : успех
+  BookService --> Service : успех
+  Service --> API : true
+  API --> UI : HTTP 200
+else нет строки или запрос уже терминальный
+  DB --> RequestRepo : 0
+  RequestRepo --> Service : отказ
+  Service --> API : false\nкниги не тронуты
+  API --> UI : HTTP 400
+end
+
+note over Service,DB
+Если восстановление любой книги завершается ошибкой,
+транзакция откатывает и статус запроса, и изменения книг.
+end note
+@enduml
