@@ -1,15 +1,14 @@
 # base image
-FROM eclipse-temurin:21-jdk-jammy@sha256:d8f38a1b0dd10ea48bfdd161614157d29ef6154ca86371446dcd54cadcda8faf AS build
+FROM maven:3.9.11-eclipse-temurin-21@sha256:6fdc855a6ed81d288ca7ca37ac6ff5e9308b612485c0801d70b25a858c83d237 AS build
 WORKDIR /app
 
-# copy maven wrapper and pom
-COPY .mvn/ .mvn
-COPY mvnw pom.xml ./
-RUN ./mvnw dependency:go-offline
+# copy Maven project descriptor
+COPY pom.xml ./
+RUN mvn --batch-mode dependency:go-offline
 
 # copy source and build
 COPY src ./src
-RUN ./mvnw package -DskipTests
+RUN mvn --batch-mode package -DskipTests
 
 # run image
 FROM eclipse-temurin:21-jre-jammy@sha256:a1f290685211bdddc1bae17d9de360807e6e2c21db84111d9420416786905e9c

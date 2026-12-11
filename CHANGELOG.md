@@ -22,3 +22,7 @@
 
 - Добавлены проверки успешного и ошибочного входа через HTTP API.
 - Настроен запуск backend/frontend-тестов и production-сборки frontend в GitHub Actions для pull request в `main`.
+
+## Исправление CI после ЛР-4
+
+- Backend-тесты CI и Docker-сборка используют закреплённый Maven 3.9.11 с Java 21, не скачивая отдельный архив Maven Wrapper.
