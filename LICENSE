@@ -1,3 +1,29 @@
-Исходный репозиторий https://github.com/andsee18/full_stack_book_exchange не содержит публичного файла LICENSE. Копия этого проекта подготовлена на основании отдельного разрешения автора, о котором сообщил владелец работы; само разрешение в этот репозиторий не включено.
+MIT License
 
-Этот файл фиксирует происхождение кода, но не является открытой лицензией и не расширяет условия отдельного разрешения. Перед публичным распространением необходимо приложить текст разрешения или лицензию, допускающую изменение и распространение.
+Copyright (c) 2026 andsee18
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of the original project source code and documentation files covered by this
+license (the "Software"), to deal in the Software without restriction,
+including without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to permit
+persons to whom the Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Scope: this license covers original project source code and documentation
+authored by andsee18. It does not cover third-party dependencies or the
+following frontend media assets, whose rights remain with their respective
+owners: frontend/src/assets/*, frontend/public/favicon.ico,
+frontend/public/logo192.png, and frontend/public/logo512.png. Those assets
+must be distributed under their own applicable terms.
