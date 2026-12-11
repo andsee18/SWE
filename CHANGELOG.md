@@ -13,3 +13,7 @@
 - Сформулированы FR-1—FR-10 и NFR-1—NFR-5, пользовательские сценарии US-1—US-10 и таблица трассировки.
 - Подготовлены PlantUML-исходники контекстной, activity, use-case, sequence, предметной и state-моделей.
 - Удалён пустой legacy workflow `.github/workflows/ci-cd.yml`, который запускался с ошибкой; основная CI/CD pipeline остаётся в `.github/workflows/main.yml`.
+
+## ЛР-3
+
+- Описан контракт HTTP-операции входа `POST /api/auth/login` со связью на FR-2 и US-2, успешным и ошибочным примерами.
