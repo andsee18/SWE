@@ -1,0 +1,37 @@
+@startuml
+actor "Инициатор" as User
+boundary "Страница книги\nReact" as UI
+control "POST /api/exchange" as API
+control "ExchangeRequestService" as Service
+control "BookService" as Books
+database "SQLite" as DB
+actor "Получатель" as Recipient
+
+User -> UI : Выбрать запрашиваемую книгу 208\nи свою книгу 103
+UI -> API : {requestedBookId:208,\nofferedBookId:103}
+API -> Service : createRequest(208, 103)
+Service -> Books : findById(208), findById(103)
+Books -> DB : SELECT books
+DB --> Books : обе книги available;\nвладелец 103 = инициатор
+Books --> Service : две книги
+Service -> DB : создать запрос pending;\nобновить статусы книг
+DB --> Service : request id = 501
+Service --> API : ExchangeRequest(501)
+API --> UI : HTTP 201 Created
+UI --> User : «Предложение отправлено»
+Recipient <-- UI : Запрос в списке входящих
+
+alt Некорректный запрос
+  User -> UI : Выбрать предложенную книгу 999,\nпринадлежащую получателю
+  UI -> API : {requestedBookId:208,\nofferedBookId:999}
+  API -> Service : createRequest(208, 999)
+  Service -> Books : Проверить владельца книги 999
+  Books --> Service : ownerId = recipientId,\nне requesterId
+  Service --> API : validation failed
+  API --> UI : HTTP 400\n"Failed to create exchange request..."
+  UI --> User : Ошибка; новый запрос не создан
+end
+note over Service,DB
+FR-7, US-7
+end note
+@enduml

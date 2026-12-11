@@ -1,0 +1,21 @@
+@startuml
+actor "Пользователь" as User
+boundary "Страница входа\nReact" as UI
+control "POST /api/auth/login" as API
+control "UserService.authenticate" as Auth
+database "SQLite users" as DB
+
+User -> UI : Ввести anna_reader / wrong-pass
+UI -> API : POST credentials
+API -> Auth : authenticate(username, password)
+Auth -> DB : findByUsername("anna_reader")
+DB --> Auth : User + password hash
+Auth -> Auth : Сравнить пароль с hash
+Auth --> API : empty (пароль неверный)
+API --> UI : HTTP 401\n{"error":"Invalid credentials"}
+UI --> User : «Ошибка: Неверное имя\nпользователя или пароль.»
+note over UI,API
+Сессия не создаётся.
+FR-2, US-2
+end note
+@enduml

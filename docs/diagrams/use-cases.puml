@@ -1,0 +1,32 @@
+@startuml
+left to right direction
+actor "Гость" as Guest
+actor "Пользователь" as User
+
+rectangle "BookExchange" {
+  usecase "Зарегистрироваться\nFR-1" as UC1
+  usecase "Войти / выйти\nFR-2" as UC2
+  usecase "Искать и фильтровать\nкаталог\nFR-3" as UC3
+  usecase "Открыть книгу\nи профиль владельца\nFR-4" as UC4
+  usecase "Добавить, изменить\nили удалить свою книгу\nFR-5" as UC5
+  usecase "Заполнить данные\nиз Google Books\nFR-6" as UC6
+  usecase "Создать запрос и\nпросмотреть обмены\nFR-7" as UC7
+  usecase "Принять, отклонить\nили отменить запрос\nFR-8" as UC8
+  usecase "Изменить свой\nпрофиль и пароль\nFR-9" as UC9
+  usecase "Оценить партнёра\nпосле обмена\nFR-10" as UC10
+}
+
+Guest --> UC1
+Guest --> UC2
+Guest --> UC3
+Guest --> UC4
+User --> UC2
+User --> UC3
+User --> UC4
+User --> UC5
+User --> UC6
+User --> UC7
+User --> UC8
+User --> UC9
+User --> UC10
+@enduml
