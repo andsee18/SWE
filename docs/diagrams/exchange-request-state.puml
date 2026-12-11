@@ -1,0 +1,15 @@
+@startuml
+[*] --> pending : запрос создан\nFR-7
+pending --> accepted : получатель принимает\nFR-8
+pending --> rejected : получатель отклоняет\nFR-8
+pending --> cancelled : инициатор отменяет\nFR-8
+accepted --> [*]
+rejected --> [*]
+cancelled --> [*]
+
+note right of pending
+После решения терминальное состояние:
+переходы повторно не допускаются.
+US-8
+end note
+@enduml

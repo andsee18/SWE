@@ -1,0 +1,59 @@
+@startuml
+hide methods
+skinparam classAttributeIconSize 0
+
+class User {
+  id: Long
+  username: String
+  email: String
+  password: String (hash)
+  role: String
+  rating: Double
+  ratingCount: Integer
+}
+
+class Book {
+  id: Long
+  title: String
+  author: String
+  genre: String
+  condition: String
+  status: String
+  coverUrl: String
+  ownerId: Long
+}
+
+class ExchangeRequest {
+  id: Long
+  requestedBookId: Long
+  offeredBookId: Long
+  requesterId: Long
+  recipientId: Long
+  status: String
+  requestDate: LocalDateTime
+}
+
+class Rating {
+  id: Long
+  exchangeRequestId: Long
+  raterId: Long
+  ratedUserId: Long
+  stars: Integer
+  createdAt: DateTime
+}
+
+User "1" -- "0..*" Book : владеет
+User "1" -- "0..*" ExchangeRequest : инициатор
+User "1" -- "0..*" ExchangeRequest : получатель
+ExchangeRequest "0..*" --> "1" Book : запрашиваемая
+ExchangeRequest "0..*" --> "1" Book : предложенная
+ExchangeRequest "1" -- "0..2" Rating : оценивается участниками
+User "1" -- "0..*" Rating : выставляет
+User "1" -- "0..*" Rating : получает
+
+note bottom
+Предметные сущности: User, Book, ExchangeRequest, Rating.
+RefreshToken и таблица скрытия истории — инфраструктурные данные.
+FR-1, FR-4—FR-10
+end note
+@enduml
