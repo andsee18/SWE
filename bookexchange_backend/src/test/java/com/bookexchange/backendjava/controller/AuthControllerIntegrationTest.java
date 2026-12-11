@@ -112,7 +112,7 @@ class AuthControllerIntegrationTest {
                         .content(objectMapper.writeValueAsString(
                                 Map.of("username", "anna_reader", "password", "BookSwap42!"))))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.accessToken").value("incorrect-access-token"))
+                .andExpect(jsonPath("$.accessToken").value("signed-access-token"))
                 .andExpect(jsonPath("$.tokenType").value("Bearer"))
                 .andExpect(jsonPath("$.userId").value(42))
                 .andExpect(jsonPath("$.role").value("USER"))
