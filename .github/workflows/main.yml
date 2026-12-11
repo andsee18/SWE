@@ -1,0 +1,53 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  backend-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21.0.13.1+2'
+          distribution: 'temurin'
+          cache: maven
+      - name: Build and Test Backend
+        run: |
+          cd bookexchange_backend
+          chmod +x mvnw
+          ./mvnw test
+
+  frontend-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20.20.2'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install and Test Frontend
+        run: |
+          cd frontend
+          npm ci
+          npm test -- --watchAll=false
+
+  docker-build:
+    needs: [backend-test, frontend-test]
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Docker Buildx
+        uses: actions/setup-buildx-action@v3
+      - name: Build Backend Image
+        run: docker build ./bookexchange_backend -t bookexchange-backend:latest
+      - name: Build Frontend Image
+        run: docker build ./frontend -t bookexchange-frontend:latest

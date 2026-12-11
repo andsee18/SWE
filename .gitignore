@@ -1,0 +1,53 @@
+### IntelliJ IDEA ###
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+.kotlin
+
+### Eclipse ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+### VS Code ###
+.vscode/
+/.idea/
+*.iml
+
+### Mac OS ###
+.DS_Store
+
+# Local configuration and credentials
+.env
+!.env.example
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
+
+# Generated dependencies and build output
+**/node_modules/
+bookexchange_backend/target/
+frontend/build/
+frontend/dist/
+
+# Local databases, logs, and service state
+*.db
+*.sqlite
+*.sqlite3
+*.log
+localstack/
