@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { getAllBooks } from '../api/bookApi';
@@ -266,7 +266,7 @@ export default function Exchanges() {
         });
     };
 
-    const reload = async (options = {}) => {
+    const reload = useCallback(async (options = {}) => {
         if (!isLoggedIn) return;
 
         const silent = !!options?.silent;
@@ -329,7 +329,7 @@ export default function Exchanges() {
         } finally {
             if (!silent) setIsLoading(false);
         }
-    };
+    }, [exchangeUsersById, isLoggedIn]);
 
     useEffect(() => {
         if (!isLoggedIn) return;
@@ -340,8 +340,7 @@ export default function Exchanges() {
         }, 7000);
 
         return () => clearInterval(intervalId);
-        // комментарий важный ключевой
-    }, [isLoggedIn]);
+    }, [isLoggedIn, reload]);
 
     const handleAccept = async (id) => {
         try {

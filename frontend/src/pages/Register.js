@@ -46,7 +46,7 @@ export default function Register() {
             
             console.log('Data sent to API:', userData); // Логируем отправляемые данные
 
-            const newUser = await registerUser(userData); // <-- Вызов API
+            await registerUser(userData);
 
             // запрос успешен если
             setMessage('Успешная регистрация! Перенаправление на страницу входа...');
