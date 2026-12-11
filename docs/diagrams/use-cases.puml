@@ -2,7 +2,6 @@
 left to right direction
 actor "Гость" as Guest
 actor "Пользователь" as User
-actor "Администратор" as Admin
 
 rectangle "BookExchange" {
   usecase "Зарегистрироваться\nFR-1" as UC1
@@ -15,7 +14,6 @@ rectangle "BookExchange" {
   usecase "Принять, отклонить\nили отменить запрос\nFR-8" as UC8
   usecase "Изменить свой\nпрофиль и пароль\nFR-9" as UC9
   usecase "Оценить партнёра\nпосле обмена\nFR-10" as UC10
-  usecase "Изменить роль\nпользователя" as UCA
 }
 
 Guest --> UC1
@@ -31,6 +29,4 @@ User --> UC7
 User --> UC8
 User --> UC9
 User --> UC10
-Admin --|> User
-Admin --> UCA
 @enduml
