@@ -17,3 +17,8 @@
 ## ЛР-3
 
 - Описан контракт HTTP-операции входа `POST /api/auth/login` со связью на FR-2 и US-2, успешным и ошибочным примерами.
+
+## ЛР-4
+
+- Добавлены проверки успешного и ошибочного входа через HTTP API.
+- Настроен запуск backend/frontend-тестов и production-сборки frontend в GitHub Actions для pull request в `main`.
