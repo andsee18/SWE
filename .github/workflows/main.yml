@@ -46,7 +46,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Set up Docker Buildx
-        uses: actions/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v3
       - name: Build Backend Image
         run: docker build ./bookexchange_backend -t bookexchange-backend:latest
       - name: Build Frontend Image
