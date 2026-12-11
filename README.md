@@ -23,7 +23,7 @@ bash scripts/check-launch.sh
 
 В backend есть JUnit/Mockito/MockMvc тесты, во frontend — Jest/React Testing Library. Команды при наличии Java 21 и Node.js 20: `cd bookexchange_backend && ./mvnw test`; `cd frontend && npm ci && npm test -- --watchAll=false`. Проверка 11.12.2026: backend — 3 test suites / 9 tests, frontend — 4 suites / 10 tests; оба набора прошли. Frontend production build собрался с предупреждениями ESLint в `Exchanges.js` и `Register.js`. Непрерывная интеграция описана в `.github/workflows/ci-cd.yml`.
 
-Запуск образов и smoke-сценарий проверены 11.12.2026 в Ubuntu 24.04.5 LTS в контейнерном окружении исполнителя. Это не независимая проверка на машине другого участника или в чистой виртуальной машине; такую проверку и отметку проверяющего нужно добавить перед сдачей.
+Проверка по инструкции выполнена 11.12.2026 на Ubuntu 24.04.5 LTS: отдельный свежий git-клон, новый Docker Compose проект и пустой volume. Проверил автоматизированный Copilot coding agent: собрал образы, дождался healthy backend/LocalStack и успешно запустил `scripts/check-launch.sh` (frontend и backend HTTP). Проверка выполнена в контейнерном окружении, а не другим участником команды.
 
 Паспорт, структура проекта, карта функций, наблюдения и план на семестр: [docs/00-project.md](docs/00-project.md). Исходный репозиторий не содержал LICENSE; в этом репозитории добавлена лицензия MIT на оригинальные исходники и документацию автора. Сторонние зависимости и перечисленные frontend медиафайлы исключены из её области действия; для них действуют права соответствующих владельцев.
 
