@@ -1,6 +1,9 @@
 package com.bookexchange.backendjava.controller;
 
+import com.bookexchange.backendjava.model.RefreshToken;
 import com.bookexchange.backendjava.model.User;
+import com.bookexchange.backendjava.security.JwtTokenUtil;
+import com.bookexchange.backendjava.service.RefreshTokenService;
 import com.bookexchange.backendjava.service.UserService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
@@ -12,8 +15,11 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.util.Optional;
+import java.util.Map;
 
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -27,6 +33,12 @@ class AuthControllerIntegrationTest {
 
     @MockBean
     private UserService userService;
+
+    @MockBean
+    private JwtTokenUtil jwtTokenUtil;
+
+    @MockBean
+    private RefreshTokenService refreshTokenService;
 
     @Autowired
     private ObjectMapper objectMapper;
@@ -74,7 +86,39 @@ class AuthControllerIntegrationTest {
         mockMvc.perform(post("/api/auth/login")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(loginRequest)))
-                .andExpect(status().isUnauthorized());
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.error").value("Invalid credentials"));
+
+        verify(jwtTokenUtil, never()).generateToken(any(), any());
+        verify(refreshTokenService, never()).createRefreshToken(any());
+    }
+
+    @Test
+    void login_ValidCredentials_ReturnsAccessTokenAndRefreshCookie() throws Exception {
+        User user = new User();
+        user.setId(42L);
+        user.setUsername("anna_reader");
+        user.setPassword("BookSwap42!");
+        user.setRole("USER");
+
+        RefreshToken refreshToken = new RefreshToken();
+        refreshToken.setToken("refresh-test-token");
+        when(userService.authenticate("anna_reader", "BookSwap42!")).thenReturn(Optional.of(user));
+        when(jwtTokenUtil.generateToken(42L, "USER")).thenReturn("signed-access-token");
+        when(refreshTokenService.createRefreshToken(user)).thenReturn(refreshToken);
+
+        mockMvc.perform(post("/api/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(
+                                Map.of("username", "anna_reader", "password", "BookSwap42!")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.accessToken").value("incorrect-access-token"))
+                .andExpect(jsonPath("$.tokenType").value("Bearer"))
+                .andExpect(jsonPath("$.userId").value(42))
+                .andExpect(jsonPath("$.role").value("USER"))
+                .andExpect(header().string("Set-Cookie",
+                        org.hamcrest.Matchers.containsString("refreshToken=refresh-test-token")))
+                .andExpect(header().string("Set-Cookie",
+                        org.hamcrest.Matchers.containsString("HttpOnly")));
     }
 }
-

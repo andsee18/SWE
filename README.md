@@ -21,7 +21,14 @@ bash scripts/check-launch.sh
 
 ## Проверки и текущее состояние
 
-В backend есть JUnit/Mockito/MockMvc тесты, во frontend — Jest/React Testing Library. Команды при наличии Java 21 и Node.js 20: `cd bookexchange_backend && ./mvnw test`; `cd frontend && npm ci && npm test -- --watchAll=false`. Проверка 11.12.2026: backend — 3 test suites / 9 tests, frontend — 4 suites / 10 tests; оба набора прошли. Frontend production build собрался с предупреждениями ESLint в `Exchanges.js` и `Register.js`. Непрерывная интеграция выполняется workflow `.github/workflows/main.yml`.
+В backend есть JUnit/Mockito/MockMvc тесты, во frontend — Jest/React Testing Library. Для локальной проверки при наличии Java 21 и Node.js 20:
+
+```bash
+cd bookexchange_backend && ./mvnw test
+cd ../frontend && npm ci && npm test -- --watchAll=false && npm run build
+```
+
+GitHub Actions workflow `.github/workflows/main.yml` запускается при открытии или обновлении pull request в `main`: он выполняет backend- и frontend-тесты, а также production-сборку frontend. Frontend production build может выводить предупреждения ESLint в `Exchanges.js` и `Register.js`.
 
 Проверка по инструкции выполнена 11.12.2026 на Ubuntu 24.04.5 LTS: отдельный свежий git-клон, новый Docker Compose проект и пустой volume. Проверил автоматизированный Copilot coding agent: собрал образы, дождался healthy backend/LocalStack и успешно запустил `scripts/check-launch.sh` (frontend и backend HTTP). Проверка выполнена в контейнерном окружении, а не другим участником команды.
 
