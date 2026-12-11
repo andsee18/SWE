@@ -4,6 +4,7 @@ import com.bookexchange.backendjava.model.ExchangeRequest;
 import com.bookexchange.backendjava.repository.ExchangeRequestRepository;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
@@ -42,6 +43,7 @@ class ExchangeRequestServiceTest {
     }
 
     @Test
+    @DisplayName("T-1: accept a pending request and swap both books")
     void acceptRequest_PendingRequestByRecipient_AcceptsAndSwapsBooks() {
         when(requestRepository.findById(501L)).thenReturn(Optional.of(request("pending")));
         when(requestRepository.transitionPending(501L, "accepted")).thenReturn(1);
@@ -55,6 +57,7 @@ class ExchangeRequestServiceTest {
     }
 
     @Test
+    @DisplayName("T-2: do not accept a terminal request or change books")
     void acceptRequest_TerminalRequest_DoesNotChangeBooks() {
         when(requestRepository.findById(501L)).thenReturn(Optional.of(request("rejected")));
 
@@ -64,6 +67,7 @@ class ExchangeRequestServiceTest {
     }
 
     @Test
+    @DisplayName("T-3: reject a pending request and restore both books")
     void rejectRequest_PendingRequestByRecipient_RejectsAndRestoresBooks() {
         ExchangeRequest request = request("pending");
         when(requestRepository.findById(501L)).thenReturn(Optional.of(request));
@@ -78,6 +82,7 @@ class ExchangeRequestServiceTest {
     }
 
     @Test
+    @DisplayName("T-4: do not reject a terminal request or change books")
     void rejectRequest_TerminalRequest_DoesNotChangeBooks() {
         when(requestRepository.findById(501L)).thenReturn(Optional.of(request("accepted")));
         when(requestRepository.transitionPending(501L, "rejected")).thenReturn(0);
@@ -88,6 +93,7 @@ class ExchangeRequestServiceTest {
     }
 
     @Test
+    @DisplayName("T-5: cancel a pending request and restore both books")
     void cancelRequest_PendingRequestByRequester_CancelsAndRestoresBooks() {
         ExchangeRequest request = request("pending");
         SecurityContextHolder.getContext().setAuthentication(
@@ -104,6 +110,7 @@ class ExchangeRequestServiceTest {
     }
 
     @Test
+    @DisplayName("T-6: do not cancel a terminal request or change books")
     void cancelRequest_TerminalRequest_DoesNotChangeBooks() {
         SecurityContextHolder.getContext().setAuthentication(
                 new UsernamePasswordAuthenticationToken("7", null, List.of()));

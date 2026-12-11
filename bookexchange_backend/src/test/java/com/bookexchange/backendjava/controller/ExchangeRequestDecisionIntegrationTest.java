@@ -5,6 +5,7 @@ import com.bookexchange.backendjava.repository.ExchangeRequestRepository;
 import com.bookexchange.backendjava.service.BookService;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -47,6 +48,7 @@ class ExchangeRequestDecisionIntegrationTest {
     }
 
     @Test
+    @DisplayName("T-7: reject a pending request through the HTTP endpoint")
     void rejectPendingRequest_Returns200AndRestoresBooks() throws Exception {
         when(requestRepository.findById(501L)).thenReturn(Optional.of(request("pending")));
         when(requestRepository.transitionPending(501L, "rejected")).thenReturn(1);
@@ -62,6 +64,7 @@ class ExchangeRequestDecisionIntegrationTest {
     }
 
     @Test
+    @DisplayName("T-8: return HTTP 400 for a terminal request without changing books")
     void rejectTerminalRequest_Returns400WithoutChangingBooks() throws Exception {
         when(requestRepository.findById(501L)).thenReturn(Optional.of(request("accepted")));
         when(requestRepository.transitionPending(501L, "rejected")).thenReturn(0);
